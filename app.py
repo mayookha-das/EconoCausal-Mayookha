@@ -15,223 +15,328 @@ st.set_page_config(
 )
 
 # ============================================================
-# 2. DESIGN AND FORMATTING
+# 2. DESIGN TOKENS AND STYLING
 # ============================================================
+
+PLUM = "#352640"
+PLUM_SOFT = "#49345F"
+TEAL = "#008F83"
+TEAL_DARK = "#087F75"
+CORAL = "#D66A50"
+SAND = "#E5E0D8"
+INK = "#38334A"
+MUTED = "#5B5266"
 
 st.markdown("""
 <style>
-    /* EconoCausal: warm ivory + deep plum + teal theme */
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+
     :root {
-        --ec-bg: #F7F5F0;
+        --ec-bg: #F7F4EE;
         --ec-card: #FFFFFF;
-        --ec-ink: #25213B;
-        --ec-muted: #514D63;
-        --ec-plum: #49345F;
-        --ec-teal: #087F75;
+        --ec-ink: #38334A;
+        --ec-muted: #5B5266;
+        --ec-plum: #352640;
+        --ec-teal: #008F83;
         --ec-coral: #D66A50;
-        --ec-border: #D8D2C8;
+        --ec-border: #E7DED2;
     }
 
-    .stApp {
-        background-color: var(--ec-bg) !important;
-        color: var(--ec-ink) !important;
-        font-size: 18px !important;
+    /* ---------- Base ---------- */
+    .stApp { background-color: var(--ec-bg) !important; }
+
+    .stApp p, .stApp li, .stApp label, .stApp input, .stApp button,
+    .stApp [data-baseweb="select"] div, .stApp .stCaption,
+    .ec-table, .ec-card, .callout, .kpi-sub, .bar-meta {
+        font-family: 'DM Sans', 'Segoe UI', Arial, sans-serif;
     }
+
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+    .hero-title, .sec-title, .sub-head, .kpi-value, .card-title {
+        font-family: 'Manrope', 'DM Sans', 'Segoe UI', Arial, sans-serif;
+    }
+
+    /* Remove Streamlit chrome that clutters a finished dashboard */
+    [data-testid="stToolbar"], [data-testid="stDecoration"],
+    #MainMenu, footer { display: none !important; }
+    header[data-testid="stHeader"] { background: transparent !important; }
 
     .block-container {
-        padding-top: 1.8rem;
-        padding-bottom: 3rem;
-        max-width: 1750px;
+        padding-top: 2.2rem !important;
+        padding-bottom: 2.5rem !important;
+        max-width: 1500px;
     }
 
-    /* Sidebar */
-    [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #30243F 0%, #49345F 100%) !important;
-        border-right: 1px solid #241B31;
-    }
-    [data-testid="stSidebar"] * {
-        color: #FFFFFF !important;
-    }
-    [data-testid="stSidebar"] [data-testid="stRadio"] label {
-        font-size: 1.05rem !important;
-        font-weight: 650 !important;
-        padding: 0.32rem 0;
+    .block-container p, .block-container li {
+        color: var(--ec-ink);
+        font-size: 16.5px;
+        line-height: 1.65;
     }
 
-    /* Main headings and text */
-    .main-title {
-        font-size: 2.7rem !important;
-        line-height: 1.2;
-        font-weight: 850;
-        color: #30243F !important;
-        margin: 0 0 0.25rem 0;
-        letter-spacing: -0.6px;
-    }
-    .sub-title {
-        color: #514D63 !important;
-        font-size: 1.2rem !important;
-        margin: 0 0 1.6rem 0;
-    }
-    .eyebrow {
-        color: #087F75 !important;
-        font-size: 0.92rem !important;
-        font-weight: 850;
-        letter-spacing: 1.1px;
-        text-transform: uppercase;
-        margin-bottom: 0.35rem;
-    }
-    .section-intro {
-        color: #514D63 !important;
-        font-size: 1.08rem !important;
-        margin: -0.35rem 0 1.1rem 0;
-    }
-    p, li, label, .stMarkdown, .stText,
-    [data-testid="stCaptionContainer"] {
-        color: #38334A !important;
-        font-size: 1.02rem;
-    }
     [data-testid="stCaptionContainer"] p {
-        color: #514D63 !important;
-        font-size: 0.94rem !important;
+        color: var(--ec-muted) !important;
+        font-size: 14.5px !important;
     }
-    h1, h2, h3, h4 {
-        color: #30243F !important;
-        font-weight: 750 !important;
-    }
-    h1 { font-size: 2.35rem !important; }
-    h2 { font-size: 1.85rem !important; }
-    h3 { font-size: 1.4rem !important; }
 
-    /* KPI cards */
-    div[data-testid="stMetric"] {
-        background: #FFFFFF !important;
-        border: 1px solid #D8D2C8 !important;
-        border-top: 4px solid #087F75 !important;
-        padding: 19px 21px !important;
-        border-radius: 14px !important;
-        min-height: 125px;
-        box-shadow: 0 2px 8px rgba(48, 36, 63, 0.06);
+    hr { border-color: #DDD3C6 !important; margin: 1.8rem 0 !important; }
+
+    /* ---------- Sidebar ---------- */
+    section[data-testid="stSidebar"] {
+        background: #30243F !important;
+        min-width: 270px;
     }
-    div[data-testid="stMetricLabel"],
-    div[data-testid="stMetricLabel"] * {
-        color: #514D63 !important;
-        font-size: 1rem !important;
+    section[data-testid="stSidebar"] p,
+    section[data-testid="stSidebar"] span,
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] .stMarkdown {
+        color: #F4EFF8 !important;
+    }
+    .brand-name {
+        font-family: 'Manrope', sans-serif;
+        font-size: 1.55rem; font-weight: 800; color: #FFFFFF;
+        letter-spacing: -0.3px; line-height: 1.2;
+    }
+    .brand-tag { color: #CDBFDB; font-size: 0.9rem; margin-top: 2px; }
+
+    section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+        width: 100%;
+        padding: 0.62rem 0.9rem !important;
+        border-radius: 8px;
+        margin-bottom: 2px;
+        transition: background 0.15s ease;
+    }
+    section[data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child {
+        display: none !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
+        font-size: 16px !important; font-weight: 500 !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+        background: rgba(255, 255, 255, 0.08);
+    }
+    section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: inset 4px 0 0 #3FD0C0;
+    }
+    section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) p {
         font-weight: 700 !important;
     }
-    div[data-testid="stMetricValue"],
-    div[data-testid="stMetricValue"] * {
-        color: #30243F !important;
-        font-size: 2rem !important;
-        font-weight: 850 !important;
+    .side-note {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        padding: 0.85rem 1rem;
+        color: #E8DEF1;
+        font-size: 0.9rem;
+        line-height: 1.55;
     }
 
-    /* Tables */
+    /* ---------- Hero ---------- */
+    .hero {
+        background: #352640;
+        border-radius: 18px;
+        padding: 2rem 2.4rem 1.9rem 2.4rem;
+        margin-bottom: 1.8rem;
+        border-bottom: 5px solid #008F83;
+    }
+    .hero-title {
+        font-size: 3rem; font-weight: 800; color: #FFFFFF;
+        letter-spacing: -1px; line-height: 1.15; margin: 0;
+    }
+    .hero-sub {
+        color: #D9CCE6; font-size: 1.15rem; line-height: 1.55;
+        margin: 0.5rem 0 0 0; max-width: 780px;
+    }
+    .hero-facts {
+        color: #8FE3D8; font-size: 0.98rem; font-weight: 600;
+        margin-top: 1.1rem;
+    }
+
+    /* ---------- Headings ---------- */
+    .sec-title {
+        font-size: 1.9rem; font-weight: 800; color: var(--ec-plum);
+        letter-spacing: -0.4px; margin: 0.2rem 0 0.2rem 0;
+    }
+    .sec-intro {
+        color: var(--ec-muted); font-size: 1.05rem; margin: 0 0 1.3rem 0;
+    }
+    .sub-head {
+        font-size: 1.28rem; font-weight: 700; color: var(--ec-plum);
+        margin: 0.4rem 0 0.8rem 0; padding-left: 0.75rem;
+        border-left: 4px solid var(--ec-teal);
+    }
+
+    /* ---------- KPI cards ---------- */
+    .kpi {
+        background: #FFFFFF;
+        border: 1px solid var(--ec-border);
+        border-left: 6px solid var(--accent, #008F83);
+        border-radius: 12px;
+        padding: 1.05rem 1.25rem 1.1rem 1.2rem;
+        box-shadow: 0 1px 3px rgba(48, 36, 63, 0.06);
+        height: 100%;
+    }
+    .kpi-label { font-size: 0.97rem; font-weight: 600; color: var(--ec-muted); }
+    .kpi-value {
+        font-size: 2.05rem; font-weight: 800; color: var(--ec-plum);
+        letter-spacing: -0.6px; line-height: 1.25; margin-top: 0.15rem;
+    }
+    .kpi-sub { font-size: 0.9rem; color: var(--ec-muted); margin-top: 0.2rem; }
+
+    /* ---------- Callouts ---------- */
+    .callout {
+        border-radius: 10px;
+        padding: 1rem 1.25rem;
+        font-size: 16.5px;
+        line-height: 1.65;
+        margin: 0.7rem 0 1.2rem 0;
+    }
+    .callout.info { background: #E6F3F0; border-left: 5px solid #008F83; color: #174B45; }
+    .callout.warm { background: #FBEDE7; border-left: 5px solid #D66A50; color: #5E3224; }
+    .callout.plain { background: #EFE9F3; border-left: 5px solid #49345F; color: #352640; }
+    .callout strong { font-weight: 700; }
+
+    /* ---------- Tables ---------- */
+    .ec-table {
+        width: 100%;
+        border-collapse: separate; border-spacing: 0;
+        background: #FFFFFF;
+        border: 1px solid var(--ec-border);
+        border-radius: 12px; overflow: hidden;
+        font-size: 15.5px;
+    }
+    .ec-table th {
+        background: #EFE9F3; color: #352640;
+        text-align: left; font-weight: 700;
+        padding: 0.8rem 1.05rem; font-size: 15px;
+        border-bottom: 1px solid var(--ec-border);
+    }
+    .ec-table td {
+        padding: 0.78rem 1.05rem; color: #38334A;
+        border-bottom: 1px solid #F0EAE0;
+    }
+    .ec-table tr:last-child td { border-bottom: none; }
+    .ec-table td:first-child { font-weight: 600; color: #352640; }
+    .ec-table th.num, .ec-table td.num {
+        text-align: right; font-variant-numeric: tabular-nums;
+    }
+    .ec-table tbody tr:hover td { background: #FAF7F2; }
+
+    /* ---------- Strategy cards ---------- */
+    .ec-card {
+        background: #FFFFFF;
+        border: 1px solid var(--ec-border);
+        border-top: 6px solid var(--accent, #008F83);
+        border-radius: 12px;
+        padding: 1.3rem 1.5rem 1.2rem 1.5rem;
+        height: 100%;
+        box-shadow: 0 1px 3px rgba(48, 36, 63, 0.06);
+    }
+    .card-title {
+        font-size: 1.35rem; font-weight: 800; color: var(--ec-plum);
+        margin: 0 0 0.1rem 0;
+    }
+    .card-badge {
+        display: inline-block; font-size: 0.85rem; font-weight: 700;
+        color: #FFFFFF; background: var(--accent, #008F83);
+        border-radius: 6px; padding: 2px 10px; margin: 0.3rem 0 0.8rem 0;
+    }
+    .card-row {
+        display: flex; justify-content: space-between;
+        padding: 0.5rem 0; border-bottom: 1px solid #F0EAE0;
+        font-size: 16px; color: var(--ec-ink);
+    }
+    .card-row b { color: var(--ec-plum); font-weight: 700; }
+    .ec-card ul { margin: 0.9rem 0 0 0; padding-left: 1.15rem; }
+    .ec-card li { font-size: 15.5px !important; margin-bottom: 0.25rem; }
+
+    /* ---------- Budget bar ---------- */
+    .bar-track {
+        height: 18px; background: #E5E0D8; border-radius: 999px;
+        overflow: hidden; margin-top: 0.4rem;
+    }
+    .bar-fill { height: 100%; background: #49345F; border-radius: 999px; }
+    .bar-meta {
+        display: flex; justify-content: space-between;
+        font-size: 0.95rem; color: var(--ec-muted); margin-top: 0.5rem;
+    }
+
+    /* ---------- Charts and inputs ---------- */
+    [data-testid="stVegaLiteChart"], [data-testid="stArrowVegaLiteChart"] {
+        background: #FFFFFF;
+        border: 1px solid var(--ec-border);
+        border-radius: 12px;
+        padding: 12px 14px;
+    }
     div[data-testid="stDataFrame"] {
-        background: #FFFFFF !important;
-        border: 1px solid #D8D2C8 !important;
-        border-radius: 11px !important;
+        border: 1px solid var(--ec-border) !important;
+        border-radius: 12px !important;
         overflow: hidden;
-    }
-    div[data-testid="stDataFrame"] * {
-        color: #25213B !important;
-        font-size: 0.96rem !important;
-    }
-
-    /* Info and recommendation panels */
-    .info-panel {
-        background: #E9F4F1 !important;
-        border-left: 5px solid #087F75;
-        padding: 1rem 1.15rem;
-        border-radius: 9px;
-        color: #174B45 !important;
-        font-size: 1.02rem !important;
-        margin: 0.6rem 0 1.1rem 0;
-    }
-    .success-panel {
-        background: #FBEDE7 !important;
-        border-left: 5px solid #D66A50;
-        padding: 1rem 1.15rem;
-        border-radius: 9px;
-        color: #663426 !important;
-        font-size: 1.02rem !important;
-        margin: 0.6rem 0 1.1rem 0;
-    }
-
-    /* Form controls */
-    input, textarea, [data-baseweb="select"] *, button {
-        font-size: 1rem !important;
     }
     [data-baseweb="select"] > div {
         background-color: #FFFFFF !important;
-        border-color: #B9B1A6 !important;
+        border-color: #CFC6BA !important;
+        border-radius: 8px !important;
     }
     div[data-testid="stTextInput"] input,
     div[data-testid="stNumberInput"] input {
-        color: #25213B !important;
-        background: #FFFFFF !important;
+        color: #30243B !important; background: #FFFFFF !important;
+    }
+    .stButton > button, .stDownloadButton > button {
+        background-color: #008F83 !important; color: #FFFFFF !important;
+        border-radius: 8px !important; border: none !important;
+        font-weight: 600 !important; padding: 0.6rem 1.2rem !important;
+    }
+    .stButton > button:hover, .stDownloadButton > button:hover {
+        background-color: #00776D !important; color: #FFFFFF !important;
+    }
+    .stDownloadButton > button p { color: #FFFFFF !important; }
+
+    .page-footer {
+        color: #7A7184; font-size: 0.9rem; text-align: center;
+        padding: 0.4rem 0 0 0;
     }
 
-    hr {
-        border-color: #D8D2C8 !important;
+    @media (max-width: 768px) {
+        .hero { padding: 1.4rem 1.3rem; }
+        .hero-title { font-size: 2.1rem; }
+        .sec-title { font-size: 1.5rem; }
+        .kpi-value { font-size: 1.7rem; }
     }
 </style>
 """, unsafe_allow_html=True)
+
 
 # Consistent chart theme
 def econocausal_altair_theme():
     return {
         "config": {
             "background": "#FFFFFF",
+            "font": "DM Sans, Arial, sans-serif",
             "axis": {
-                "labelColor": "#38334A",
+                "labelColor": INK,
                 "titleColor": "#30243F",
-                "gridColor": "#E5E0D8",
+                "gridColor": "#ECE7DF",
                 "domainColor": "#A69D91",
                 "labelFontSize": 14,
-                "titleFontSize": 15,
-                "labelFont": "Arial",
-                "titleFont": "Arial"
+                "titleFontSize": 14,
+                "titleFontWeight": 600,
+                "labelLimit": 300
             },
             "legend": {
-                "labelColor": "#38334A",
+                "labelColor": INK,
                 "titleColor": "#30243F",
                 "labelFontSize": 13,
-                "titleFontSize": 14
+                "titleFontSize": 13,
+                "labelLimit": 320
             },
-            "title": {
-                "color": "#30243F",
-                "fontSize": 18,
-                "anchor": "start"
-            },
-            "view": {"stroke": "#EEEAE3"}
+            "title": {"color": "#30243F", "fontSize": 18, "anchor": "start"},
+            "view": {"stroke": "transparent"}
         }
     }
 
+
 alt.themes.register("econocausal", econocausal_altair_theme)
 alt.themes.enable("econocausal")
-
-CHART_CONFIG = {
-    "background": "#FFFFFF",
-    "axis": {
-        "labelColor": "#38334A",
-        "titleColor": "#30243F",
-        "gridColor": "#E5E0D8",
-        "domainColor": "#A69D91",
-        "labelFontSize": 15,
-        "titleFontSize": 16
-    },
-    "legend": {
-        "labelColor": "#38334A",
-        "titleColor": "#30243F",
-        "labelFontSize": 15
-    },
-    "title": {
-        "color": "#30243F",
-        "fontSize": 19,
-        "anchor": "start"
-    },
-    "view": {"stroke": "transparent"}
-}
 
 # ============================================================
 # 3. LOAD DATA
@@ -302,7 +407,6 @@ def load_data(data_dir):
 # converted it to GBP for the historical basket-cost calculation.
 BUDGET_INR = 10000
 BUDGET_GBP = 78.46
-INR_PER_GBP = BUDGET_INR / BUDGET_GBP
 
 MODERATE_RESPONSE = 79065.52
 HIGH_RESPONSE = 18590.97
@@ -316,11 +420,18 @@ HIGH_CI = (16.6642, 92.4695)
 MODERATE_WINSORIZED = 35.957
 HIGH_WINSORIZED = 14.393
 
+SELECTED = "Selected"
+NOT_SELECTED = "Eligible - Not Selected Within Budget"
+STATUS_SHORT = {SELECTED: "Selected", NOT_SELECTED: "Not selected (budget)"}
+
 CURRENCY_NOTE = (
-    "The campaign budget is ₹10,000. The optimization calculation uses "
-    "its converted GBP equivalent (£78.46); estimated discount costs "
-    "and remaining balances are therefore displayed in GBP."
+    "The campaign budget is <strong>₹10,000</strong>. The optimization uses "
+    "its converted GBP equivalent (<strong>£78.46</strong>), so estimated "
+    "discount costs and remaining balances are shown in GBP."
 )
+
+STRATEGY_COLORS = {"Moderate Discount": TEAL_DARK, "High Discount": CORAL}
+STRATEGY_ORDER = ["Moderate Discount", "High Discount"]
 
 
 def safe_sum(data, column):
@@ -328,6 +439,14 @@ def safe_sum(data, column):
     if column not in data.columns:
         return 0.0
     return float(pd.to_numeric(data[column], errors="coerce").fillna(0).sum())
+
+
+def safe_mean(data, column):
+    """Return a numeric column mean, or None if unavailable."""
+    if column not in data.columns:
+        return None
+    values = pd.to_numeric(data[column], errors="coerce").dropna()
+    return float(values.mean()) if len(values) else None
 
 
 def add_selection_status(candidates, selected):
@@ -362,8 +481,7 @@ def add_selection_status(candidates, selected):
     )
 
     candidates["Selection Status"] = [
-        "Selected" if pair in selected_pairs
-        else "Eligible - Not Selected Within Budget"
+        SELECTED if pair in selected_pairs else NOT_SELECTED
         for pair in candidate_pairs
     ]
     return candidates
@@ -387,33 +505,158 @@ high_spend = safe_sum(
 moderate_remaining = max(0.0, BUDGET_GBP - moderate_spend)
 high_remaining = max(0.0, BUDGET_GBP - high_spend)
 
+# Derived indicators
+moderate_per_gbp = MODERATE_RESPONSE / moderate_spend if moderate_spend else 0.0
+high_per_gbp = HIGH_RESPONSE / high_spend if high_spend else 0.0
+moderate_retention = MODERATE_WINSORIZED / MODERATE_ATE * 100
+high_retention = HIGH_WINSORIZED / HIGH_ATE * 100
+moderate_ci_width = MODERATE_CI[1] - MODERATE_CI[0]
+high_ci_width = HIGH_CI[1] - HIGH_CI[0]
+reach_ratio = moderate_count / high_count if high_count else 0.0
+efficiency_ratio = moderate_per_gbp / high_per_gbp if high_per_gbp else 0.0
+
+
+# ---------- UI helpers ----------
+
+def kpi(label, value, sub="", accent=TEAL):
+    sub_html = f'<div class="kpi-sub">{sub}</div>' if sub else ""
+    return (
+        f'<div class="kpi" style="--accent:{accent}">'
+        f'<div class="kpi-label">{label}</div>'
+        f'<div class="kpi-value">{value}</div>{sub_html}</div>'
+    )
+
+
+def kpi_row(items):
+    """items: list of (label, value, sub, accent) tuples; sub/accent optional."""
+    columns = st.columns(len(items))
+    for column, item in zip(columns, items):
+        column.markdown(kpi(*item), unsafe_allow_html=True)
+
+
+def page_header(title, intro):
+    st.markdown(
+        f'<div class="sec-title">{title}</div>'
+        f'<div class="sec-intro">{intro}</div>',
+        unsafe_allow_html=True
+    )
+
+
+def sub_head(text):
+    st.markdown(f'<div class="sub-head">{text}</div>', unsafe_allow_html=True)
+
+
+def callout(text, kind="info"):
+    st.markdown(
+        f'<div class="callout {kind}">{text}</div>',
+        unsafe_allow_html=True
+    )
+
+
+def html_table(headers, rows):
+    head = ""
+    for index, header in enumerate(headers):
+        css = "num" if index else ""
+        head += f'<th class="{css}">{header}</th>'
+    body = ""
+    for row in rows:
+        cells = ""
+        for index, cell in enumerate(row):
+            css = "num" if index else ""
+            cells += f'<td class="{css}">{cell}</td>'
+        body += f"<tr>{cells}</tr>"
+    st.markdown(
+        f'<table class="ec-table"><thead><tr>{head}</tr></thead>'
+        f"<tbody>{body}</tbody></table>",
+        unsafe_allow_html=True
+    )
+
+
+def strategy_card(name, accent, rows, bullets, badge=None):
+    badge_html = f'<div class="card-badge">{badge}</div>' if badge else ""
+    rows_html = "".join(
+        f'<div class="card-row"><span>{label}</span><b>{value}</b></div>'
+        for label, value in rows
+    )
+    bullets_html = "".join(f"<li>{text}</li>" for text in bullets)
+    return (
+        f'<div class="ec-card" style="--accent:{accent}">'
+        f'<div class="card-title">{name}</div>{badge_html}'
+        f"{rows_html}<ul>{bullets_html}</ul></div>"
+    )
+
+
+def horizontal_bar(data, value_col, title, number_format):
+    """Horizontal bar chart with value labels, one colour per strategy."""
+    max_value = float(data[value_col].max()) or 1.0
+    base = alt.Chart(data).encode(
+        y=alt.Y(
+            "Strategy:N", title=None, sort=STRATEGY_ORDER,
+            axis=alt.Axis(labelLimit=300, labelFontSize=15)
+        )
+    )
+    bars = base.mark_bar(cornerRadiusEnd=8, size=40).encode(
+        x=alt.X(
+            f"{value_col}:Q", title=title,
+            scale=alt.Scale(domain=[0, max_value * 1.22], nice=False),
+            axis=alt.Axis(tickCount=5, format="~s")
+        ),
+        color=alt.Color(
+            "Strategy:N",
+            scale=alt.Scale(
+                domain=STRATEGY_ORDER,
+                range=[STRATEGY_COLORS[s] for s in STRATEGY_ORDER]
+            ),
+            legend=None
+        ),
+        tooltip=["Strategy:N", alt.Tooltip(f"{value_col}:Q", format=",.2f")]
+    )
+    labels = base.mark_text(
+        align="left", dx=8, fontSize=15, fontWeight="bold", color=PLUM
+    ).encode(
+        x=f"{value_col}:Q",
+        text=alt.Text(f"{value_col}:Q", format=number_format)
+    )
+    return (bars + labels).properties(height=190)
+
+
+def fmt_money(value):
+    return f"£{value:,.2f}"
+
+
 # ============================================================
 # 5. SIDEBAR NAVIGATION
 # ============================================================
 
+NAV_ICONS = {
+    "Executive Overview": "🏠",
+    "Budget & Strategy": "💷",
+    "Discount Recommendations": "🏷️",
+    "Candidate Analysis": "🔍",
+    "Causal Insights": "📈",
+    "Business Insights": "💡"
+}
+
 with st.sidebar:
-    st.markdown("## 📊 ECONOCAUSAL")
-    st.caption("CAUSAL AI | PRICING ANALYTICS")
+    st.markdown(
+        '<div class="brand-name">📊 EconoCausal</div>'
+        '<div class="brand-tag">Causal AI for pricing analytics</div>',
+        unsafe_allow_html=True
+    )
     st.divider()
 
     page = st.radio(
-        "NAVIGATION",
-        [
-            "Executive Overview",
-            "Budget & Strategy",
-            "Discount Recommendations",
-            "Candidate Analysis",
-            "Causal Insights",
-            "Business Insights"
-        ],
-        label_visibility="visible"
+        "Navigate",
+        list(NAV_ICONS.keys()),
+        format_func=lambda name: f"{NAV_ICONS[name]}  {name}",
+        label_visibility="collapsed"
     )
 
     st.divider()
-    st.caption("Double Machine Learning")
-    st.caption("Selective Discount Optimization")
     st.markdown(
-        "<small>Data Science Project</small>",
+        '<div class="side-note"><strong>Method</strong><br>'
+        'Double Machine Learning with budget-constrained selective '
+        'discount optimization.</div>',
         unsafe_allow_html=True
     )
 
@@ -421,13 +664,15 @@ with st.sidebar:
 # 6. COMMON HEADER
 # ============================================================
 
-st.markdown('<p class="eyebrow">Causal AI-powered pricing analytics</p>',
-            unsafe_allow_html=True)
-st.markdown('<p class="main-title">EconoCausal</p>',
-            unsafe_allow_html=True)
 st.markdown(
-    '<p class="sub-title">Selective Discount Optimization using '
-    'Double Machine Learning</p>',
+    '<div class="hero">'
+    '<div class="hero-title">EconoCausal</div>'
+    '<div class="hero-sub">Selective discount optimization using Double '
+    'Machine Learning: which customers should get a discount, and how much '
+    'can a fixed budget achieve?</div>'
+    f'<div class="hero-facts">Campaign budget ₹{BUDGET_INR:,.0f} &nbsp;|&nbsp; '
+    'Two strategies compared &nbsp;|&nbsp; Outcome measured: purchase quantity</div>'
+    '</div>',
     unsafe_allow_html=True
 )
 
@@ -437,34 +682,42 @@ st.markdown(
 
 if page == "Executive Overview":
 
-    st.header("Executive Overview")
-    st.markdown(
-        '<p class="section-intro">A high-level view of the selective '
-        'discount optimization results.</p>',
-        unsafe_allow_html=True
+    page_header(
+        "Executive Overview",
+        "A high-level view of the selective discount optimization results."
     )
 
-    k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Moderate Discount Selections", f"{moderate_count:,}")
-    k2.metric("High Discount Selections", f"{high_count:,}")
-    k3.metric("Total Strategy Selections", f"{moderate_count + high_count:,}")
-    k4.metric("Campaign Budget", f"₹{BUDGET_INR:,.0f}")
+    kpi_row([
+        ("Moderate discount selections", f"{moderate_count:,}",
+         "Customer-product pairs", TEAL),
+        ("High discount selections", f"{high_count:,}",
+         "Customer-product pairs", CORAL),
+        ("Total strategy selections", f"{moderate_count + high_count:,}",
+         "Counted separately per strategy", PLUM_SOFT),
+        ("Campaign budget", f"₹{BUDGET_INR:,.0f}",
+         f"Optimized as £{BUDGET_GBP:,.2f}", TEAL_DARK),
+    ])
 
     st.caption(
         "Selections are counted separately. A customer-product pair may "
         "appear in both strategy shortlists."
     )
-    st.markdown(
-        f'<div class="info-panel">{CURRENCY_NOTE}</div>',
-        unsafe_allow_html=True
+
+    callout(
+        f"<strong>Headline:</strong> both strategies use almost the whole "
+        f"budget, but the moderate discount reaches {reach_ratio:.1f}x as many "
+        f"customer-product pairs and delivers about {efficiency_ratio:.1f}x the "
+        f"estimated quantity response per £1 spent "
+        f"({moderate_per_gbp:,.0f} vs {high_per_gbp:,.0f}).",
+        "info"
     )
 
     st.divider()
-    st.subheader("Candidate Selection Distribution")
+    sub_head("Candidate selection")
 
     selected_strategy = st.selectbox(
         "Choose discount strategy",
-        ["Moderate Discount", "High Discount"],
+        STRATEGY_ORDER,
         key="overview_strategy"
     )
 
@@ -474,76 +727,75 @@ if page == "Executive Overview":
         else high_analysis
     )
 
-    selection_counts = (
-        candidate_data["Selection Status"]
-        .value_counts()
-        .rename_axis("Status")
-        .reset_index(name="Count")
-    )
+    selected_n = int((candidate_data["Selection Status"] == SELECTED).sum())
+    total_n = len(candidate_data)
+    not_selected_n = total_n - selected_n
+    selected_pct = selected_n / total_n * 100 if total_n else 0.0
 
-    donut = (
-        alt.Chart(selection_counts)
-        .mark_arc(innerRadius=78, outerRadius=132, cornerRadius=5)
+    donut_data = pd.DataFrame({
+        "Status": [STATUS_SHORT[SELECTED], STATUS_SHORT[NOT_SELECTED]],
+        "Count": [selected_n, not_selected_n]
+    })
+
+    arc = (
+        alt.Chart(donut_data)
+        .mark_arc(innerRadius=88, outerRadius=140, cornerRadius=4, padAngle=0.015)
         .encode(
             theta=alt.Theta("Count:Q", stack=True),
             color=alt.Color(
                 "Status:N",
                 scale=alt.Scale(
-                    domain=[
-                        "Selected",
-                        "Eligible - Not Selected Within Budget"
-                    ],
-                    range=["#087F75", "#E5E0D8"]
+                    domain=list(STATUS_SHORT.values()),
+                    range=[TEAL_DARK, SAND]
                 ),
-                legend=alt.Legend(title="Selection status")
+                legend=alt.Legend(
+                    title=None, orient="bottom", direction="horizontal",
+                    symbolSize=140
+                )
             ),
-            tooltip=[
-                alt.Tooltip("Status:N"),
-                alt.Tooltip("Count:Q", format=",")
-            ]
+            tooltip=[alt.Tooltip("Status:N"), alt.Tooltip("Count:Q", format=",")]
         )
-        .properties(height=330)
-        .configure_view(stroke=None)
+    )
+    centre_value = (
+        alt.Chart(pd.DataFrame({"t": [f"{selected_pct:.1f}%"]}))
+        .mark_text(fontSize=34, fontWeight="bold", color=PLUM, dy=-6)
+        .encode(text="t:N")
+    )
+    centre_label = (
+        alt.Chart(pd.DataFrame({"t": ["selected"]}))
+        .mark_text(fontSize=14, color=MUTED, dy=22)
+        .encode(text="t:N")
     )
 
-    left, right = st.columns([1.05, 1])
+    left, right = st.columns([1.1, 1])
     with left:
-        st.altair_chart(donut, use_container_width=True)
+        st.altair_chart(
+            (arc + centre_value + centre_label).properties(height=350),
+            use_container_width=True
+        )
     with right:
-        st.subheader("Campaign Summary")
-        st.metric("Eligible Candidates", f"{len(candidate_data):,}")
-        st.metric(
-            "Selected",
-            f"{(candidate_data['Selection Status'] == 'Selected').sum():,}"
-        )
-        st.metric(
-            "Eligible - Not Selected Within Budget",
-            f"{(candidate_data['Selection Status'] != 'Selected').sum():,}"
-        )
+        kpi_row([("Eligible candidates", f"{total_n:,}", "", PLUM_SOFT)])
+        st.write("")
+        kpi_row([("Selected within budget", f"{selected_n:,}",
+                  f"{selected_pct:.1f}% of eligible pairs", TEAL_DARK)])
+        st.write("")
+        kpi_row([("Not selected (budget)", f"{not_selected_n:,}",
+                  "Eligible, but outside this optimization run", CORAL)])
 
     st.divider()
-    st.subheader("Strategy Snapshot")
+    sub_head("Strategy snapshot")
 
-    strategy_snapshot = pd.DataFrame({
-        "Strategy": ["Moderate Discount", "High Discount"],
-        "Selected Pairs": [moderate_count, high_count],
-        "Estimated Quantity Response": [
-            MODERATE_RESPONSE, HIGH_RESPONSE
+    html_table(
+        ["Strategy", "Selected pairs", "Budget used", "Estimated quantity response",
+         "Response per £1"],
+        [
+            ["Moderate Discount", f"{moderate_count:,}", fmt_money(moderate_spend),
+             f"{MODERATE_RESPONSE:,.2f}", f"{moderate_per_gbp:,.0f}"],
+            ["High Discount", f"{high_count:,}", fmt_money(high_spend),
+             f"{HIGH_RESPONSE:,.2f}", f"{high_per_gbp:,.0f}"],
         ]
-    })
-
-    st.dataframe(
-        strategy_snapshot,
-        hide_index=True,
-        use_container_width=True,
-        height=150,
-        column_config={
-            "Selected Pairs": st.column_config.NumberColumn(format="%d"),
-            "Estimated Quantity Response": st.column_config.NumberColumn(
-                format="%,.2f"
-            )
-        }
     )
+    st.caption(CURRENCY_NOTE.replace("<strong>", "").replace("</strong>", ""))
 
 # ============================================================
 # PAGE 2: BUDGET AND STRATEGY
@@ -551,141 +803,68 @@ if page == "Executive Overview":
 
 elif page == "Budget & Strategy":
 
-    st.header("Budget & Strategy Analysis")
-    st.markdown(
-        '<p class="section-intro">Explore estimated campaign spending, '
-        'budget utilization and the two alternative discount strategies.</p>',
-        unsafe_allow_html=True
+    page_header(
+        "Budget & Strategy",
+        "Estimated campaign spending, budget utilization and the two "
+        "alternative discount strategies."
     )
 
     strategy = st.selectbox(
         "Select strategy for budget breakdown",
-        ["Moderate Discount", "High Discount"],
+        STRATEGY_ORDER,
         key="budget_strategy"
     )
 
     if strategy == "Moderate Discount":
-        spend = moderate_spend
-        remaining = moderate_remaining
-        response = MODERATE_RESPONSE
-        selected_count = moderate_count
+        spend, remaining = moderate_spend, moderate_remaining
     else:
-        spend = high_spend
-        remaining = high_remaining
-        response = HIGH_RESPONSE
-        selected_count = high_count
+        spend, remaining = high_spend, high_remaining
 
-    utilization = (spend / BUDGET_GBP * 100) if BUDGET_GBP else 0
+    utilization = (spend / BUDGET_GBP * 100) if BUDGET_GBP else 0.0
 
-    b1, b2, b3 = st.columns(3)
-    b1.metric("Estimated Budget Used", f"£{spend:,.2f}")
-    b2.metric("Estimated Budget Remaining", f"£{remaining:,.2f}")
-    b3.metric("Budget Utilization", f"{utilization:.2f}%")
+    kpi_row([
+        ("Estimated budget used", fmt_money(spend),
+         f"of {fmt_money(BUDGET_GBP)}", PLUM_SOFT),
+        ("Estimated budget remaining", fmt_money(remaining), "", TEAL),
+        ("Budget utilization", f"{utilization:.2f}%", "", TEAL_DARK),
+    ])
 
+    callout(CURRENCY_NOTE, "info")
+
+    sub_head("Budget allocation")
+    bar_width = min(max(utilization, 0.0), 100.0)
     st.markdown(
-        f'<div class="info-panel">{CURRENCY_NOTE}</div>',
+        f'<div class="bar-track"><div class="bar-fill" style="width:{bar_width:.2f}%"></div></div>'
+        f'<div class="bar-meta"><span>Used: {fmt_money(spend)}</span>'
+        f"<span>Remaining: {fmt_money(remaining)}</span>"
+        f"<span>Total: {fmt_money(BUDGET_GBP)}</span></div>",
         unsafe_allow_html=True
     )
 
     st.divider()
-    st.subheader("Budget Allocation")
-
-    budget_breakdown = pd.DataFrame({
-        "Category": ["Used", "Remaining"],
-        "Amount": [spend, remaining]
-    })
-
-    # A compact horizontal stacked bar communicates allocation without
-    # repeating the donut chart used on the overview page.
-    budget_bar = (
-        alt.Chart(budget_breakdown)
-        .mark_bar(size=42, cornerRadius=7)
-        .encode(
-            x=alt.X(
-                "Amount:Q",
-                stack="zero",
-                title="Estimated budget (£)",
-                scale=alt.Scale(domain=[0, BUDGET_GBP])
-            ),
-            y=alt.Y("Strategy:N", title=None),
-            color=alt.Color(
-                "Category:N",
-                scale=alt.Scale(
-                    domain=["Used", "Remaining"],
-                    range=["#49345F", "#E5E0D8"]
-                ),
-                legend=alt.Legend(orient="bottom")
-            ),
-            tooltip=[
-                "Category",
-                alt.Tooltip("Amount:Q", format="£,.2f")
-            ]
-        )
-        .properties(height=150)
-    )
-
-    budget_breakdown["Strategy"] = strategy
-    budget_bar = (
-        alt.Chart(budget_breakdown)
-        .mark_bar(size=48, cornerRadius=7)
-        .encode(
-            x=alt.X(
-                "Amount:Q",
-                stack="zero",
-                title="Estimated budget (£)",
-                scale=alt.Scale(domain=[0, BUDGET_GBP])
-            ),
-            y=alt.Y("Strategy:N", title=None),
-            color=alt.Color(
-                "Category:N",
-                scale=alt.Scale(
-                    domain=["Used", "Remaining"],
-                    range=["#49345F", "#E5E0D8"]
-                ),
-                legend=alt.Legend(orient="bottom")
-            ),
-            tooltip=[
-                "Category",
-                alt.Tooltip("Amount:Q", format="£,.2f")
-            ]
-        )
-        .properties(height=150)
-    )
-    st.altair_chart(budget_bar, use_container_width=True)
-
-    st.progress(min(max(utilization / 100, 0.0), 1.0))
-    st.caption(f"{utilization:.2f}% of the converted GBP budget is estimated to be used.")
-
-    st.divider()
-    st.subheader("Estimated Quantity Response by Strategy")
+    sub_head("Estimated quantity response")
 
     response_data = pd.DataFrame({
-        "Strategy": ["Moderate Discount", "High Discount"],
-        "Response": [MODERATE_RESPONSE, HIGH_RESPONSE]
+        "Strategy": STRATEGY_ORDER,
+        "Response": [MODERATE_RESPONSE, HIGH_RESPONSE],
+        "PerGBP": [moderate_per_gbp, high_per_gbp]
     })
 
-    response_chart = (
-        alt.Chart(response_data)
-        .mark_bar(cornerRadiusEnd=8, size=42)
-        .encode(
-            x=alt.X("Response:Q", title="Estimated quantity response"),
-            y=alt.Y("Strategy:N", title=None, sort="-x"),
-            color=alt.Color(
-                "Strategy:N",
-                scale=alt.Scale(
-                    domain=["Moderate Discount", "High Discount"],
-                    range=["#087F75", "#D66A50"]
-                ),
-                legend=None
-            ),
-            tooltip=[
-                "Strategy",
-                alt.Tooltip("Response:Q", format=",.2f")
-            ]
+    chart_left, chart_right = st.columns(2)
+    with chart_left:
+        st.markdown("**Total response**")
+        st.altair_chart(
+            horizontal_bar(response_data, "Response",
+                           "Estimated quantity response", ",.0f"),
+            use_container_width=True
         )
-        .properties(height=190)
-    )
-    st.altair_chart(response_chart, use_container_width=True)
+    with chart_right:
+        st.markdown("**Response per £1 of discount budget**")
+        st.altair_chart(
+            horizontal_bar(response_data, "PerGBP",
+                           "Response per £1", ",.0f"),
+            use_container_width=True
+        )
 
     st.caption(
         "These are model-estimated quantity response values from the "
@@ -693,33 +872,26 @@ elif page == "Budget & Strategy":
     )
 
     st.divider()
-    st.subheader("Strategy Comparison")
+    sub_head("Strategy comparison")
 
-    comparison = pd.DataFrame({
-        "Metric": [
-            "Selected customer-product pairs",
-            "Estimated budget used (£)",
-            "Estimated budget remaining (£)",
-            "Budget utilization (%)",
-            "Estimated quantity response"
-        ],
-        "Moderate Discount": [
-            moderate_count,
-            round(moderate_spend, 2),
-            round(moderate_remaining, 2),
-            round(moderate_spend / BUDGET_GBP * 100, 2),
-            MODERATE_RESPONSE
-        ],
-        "High Discount": [
-            high_count,
-            round(high_spend, 2),
-            round(high_remaining, 2),
-            round(high_spend / BUDGET_GBP * 100, 2),
-            HIGH_RESPONSE
+    html_table(
+        ["Metric", "Moderate Discount", "High Discount"],
+        [
+            ["Selected customer-product pairs",
+             f"{moderate_count:,}", f"{high_count:,}"],
+            ["Estimated budget used (£)",
+             f"{moderate_spend:,.2f}", f"{high_spend:,.2f}"],
+            ["Estimated budget remaining (£)",
+             f"{moderate_remaining:,.2f}", f"{high_remaining:,.2f}"],
+            ["Budget utilization (%)",
+             f"{moderate_spend / BUDGET_GBP * 100:.2f}",
+             f"{high_spend / BUDGET_GBP * 100:.2f}"],
+            ["Estimated quantity response",
+             f"{MODERATE_RESPONSE:,.2f}", f"{HIGH_RESPONSE:,.2f}"],
+            ["Response per £1",
+             f"{moderate_per_gbp:,.0f}", f"{high_per_gbp:,.0f}"],
         ]
-    })
-
-    st.dataframe(comparison, hide_index=True, use_container_width=True)
+    )
 
 # ============================================================
 # PAGE 3: DISCOUNT RECOMMENDATIONS
@@ -727,16 +899,15 @@ elif page == "Budget & Strategy":
 
 elif page == "Discount Recommendations":
 
-    st.header("Selective Discount Recommendations")
-    st.markdown(
-        '<p class="section-intro">Search, inspect and download customer-product '
-        'pairs selected by the budget-constrained optimization model.</p>',
-        unsafe_allow_html=True
+    page_header(
+        "Discount Recommendations",
+        "Search, inspect and download the customer-product pairs selected "
+        "by the budget-constrained optimization model."
     )
 
     strategy = st.selectbox(
         "Choose discount strategy",
-        ["Moderate Discount", "High Discount"],
+        STRATEGY_ORDER,
         key="recommendation_strategy"
     )
 
@@ -747,8 +918,49 @@ elif page == "Discount Recommendations":
         data = high_recommendations.copy()
         strategy_name = "high"
 
-    st.metric("Selected Customer-Product Pairs", f"{len(data):,}")
+    average_cate = safe_mean(data, "Estimated_CATE")
+    average_discount = safe_mean(data, "Discount_Percentage")
+    total_cost = safe_sum(data, "Estimated_Discount_Cost_GBP")
+
+    kpi_row([
+        ("Selected pairs", f"{len(data):,}", "", TEAL),
+        ("Average estimated CATE",
+         f"{average_cate:,.2f}" if average_cate is not None else "n/a",
+         "Quantity change per pair", PLUM_SOFT),
+        ("Average discount",
+         f"{average_discount:,.1f}%" if average_discount is not None else "n/a",
+         "", CORAL),
+        ("Total estimated cost", fmt_money(total_cost), "", TEAL_DARK),
+    ])
+
+    if "Estimated_CATE" in data.columns:
+        st.divider()
+        sub_head("Distribution of estimated effects")
+        cate_values = pd.DataFrame({
+            "Estimated_CATE": pd.to_numeric(
+                data["Estimated_CATE"], errors="coerce"
+            ).dropna()
+        })
+        histogram = (
+            alt.Chart(cate_values)
+            .mark_bar(
+                color=TEAL_DARK, cornerRadiusTopLeft=3, cornerRadiusTopRight=3
+            )
+            .encode(
+                x=alt.X(
+                    "Estimated_CATE:Q",
+                    bin=alt.Bin(maxbins=30),
+                    title="Estimated CATE"
+                ),
+                y=alt.Y("count():Q", title="Number of pairs"),
+                tooltip=[alt.Tooltip("count():Q", title="Pairs")]
+            )
+            .properties(height=240)
+        )
+        st.altair_chart(histogram, use_container_width=True)
+
     st.divider()
+    sub_head("Search and filter")
 
     f1, f2, f3 = st.columns([1, 1, 1])
     with f1:
@@ -796,7 +1008,7 @@ elif page == "Discount Recommendations":
             filtered_data["Estimated_CATE"].fillna(float("-inf")) >= min_cate
         ]
 
-    st.write(f"Showing **{len(filtered_data):,}** matching records.")
+    st.write(f"Showing **{len(filtered_data):,}** of {len(data):,} records.")
 
     preferred_columns = [
         "Customer ID",
@@ -853,16 +1065,15 @@ elif page == "Discount Recommendations":
 
 elif page == "Candidate Analysis":
 
-    st.header("Candidate Analysis")
-    st.markdown(
-        '<p class="section-intro">Understand how the budget optimization '
-        'process selected candidates from each eligible shortlist.</p>',
-        unsafe_allow_html=True
+    page_header(
+        "Candidate Analysis",
+        "How the budget optimization selected candidates from each "
+        "eligible shortlist."
     )
 
     strategy = st.selectbox(
         "Choose candidate group",
-        ["Moderate Discount", "High Discount"],
+        STRATEGY_ORDER,
         key="candidate_strategy"
     )
 
@@ -873,17 +1084,16 @@ elif page == "Candidate Analysis":
         data = high_analysis.copy()
         filename = "high_candidate_analysis.csv"
 
-    selected_data = data[
-        data["Selection Status"] == "Selected"
-    ].copy()
-    not_selected_data = data[
-        data["Selection Status"] != "Selected"
-    ].copy()
+    selected_data = data[data["Selection Status"] == SELECTED].copy()
+    not_selected_data = data[data["Selection Status"] != SELECTED].copy()
 
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Eligible Candidates", f"{len(data):,}")
-    c2.metric("Selected", f"{len(selected_data):,}")
-    c3.metric("Eligible - Not Selected Within Budget", f"{len(not_selected_data):,}")
+    kpi_row([
+        ("Eligible candidates", f"{len(data):,}", "", PLUM_SOFT),
+        ("Selected", f"{len(selected_data):,}",
+         f"{len(selected_data) / len(data) * 100:.1f}% of eligible" if len(data) else "",
+         TEAL_DARK),
+        ("Not selected (budget)", f"{len(not_selected_data):,}", "", CORAL),
+    ])
 
     st.caption(
         "'Not selected within budget' means the pair was in the eligible "
@@ -892,65 +1102,65 @@ elif page == "Candidate Analysis":
     )
 
     st.divider()
-    st.subheader("Selection Distribution")
+    sub_head("Selection distribution")
 
     distribution = pd.DataFrame({
-        "Status": ["Selected", "Eligible - Not Selected Within Budget"],
+        "Status": [STATUS_SHORT[SELECTED], STATUS_SHORT[NOT_SELECTED]],
         "Count": [len(selected_data), len(not_selected_data)]
     })
 
-    # Lollipop-style chart gives a different visual treatment from the
-    # overview donut chart.
     base = alt.Chart(distribution).encode(
-        y=alt.Y("Status:N", title=None, sort="-x")
+        y=alt.Y(
+            "Status:N", title=None, sort="-x",
+            axis=alt.Axis(labelLimit=300, labelFontSize=15)
+        )
     )
-    bars = base.mark_bar(
-        cornerRadiusEnd=7,
-        size=24,
-        color="#E5E0D8"
-    ).encode(
+    bars = base.mark_bar(cornerRadiusEnd=7, size=26).encode(
         x=alt.X("Count:Q", title="Number of candidate pairs"),
+        color=alt.Color(
+            "Status:N",
+            scale=alt.Scale(
+                domain=list(STATUS_SHORT.values()),
+                range=[TEAL_DARK, SAND]
+            ),
+            legend=None
+        ),
         tooltip=["Status", alt.Tooltip("Count:Q", format=",")]
     )
-    points = base.mark_point(
-        filled=True,
-        size=150,
-        color="#087F75"
-    ).encode(
-        x="Count:Q",
-        tooltip=["Status", alt.Tooltip("Count:Q", format=",")]
-    )
+    labels = base.mark_text(
+        align="left", dx=8, fontSize=15, fontWeight="bold", color=PLUM
+    ).encode(x="Count:Q", text=alt.Text("Count:Q", format=","))
     st.altair_chart(
-        (bars + points).properties(height=180),
+        (bars + labels).properties(height=170),
         use_container_width=True
     )
 
     st.divider()
-    st.subheader("Explore Candidate Records")
+    sub_head("Explore candidate records")
 
     status_filter = st.selectbox(
         "Filter by selection status",
-        [
-            "All Candidates",
-            "Selected",
-            "Eligible - Not Selected Within Budget"
-        ],
+        ["All Candidates", SELECTED, NOT_SELECTED],
         key="candidate_status_filter"
     )
 
     search1, search2 = st.columns(2)
     with search1:
         candidate_customer_search = st.text_input(
-            "Search Customer ID", key="candidate_customer_search"
+            "Search Customer ID",
+            placeholder="Enter customer ID",
+            key="candidate_customer_search"
         )
     with search2:
         candidate_product_search = st.text_input(
-            "Search StockCode", key="candidate_product_search"
+            "Search StockCode",
+            placeholder="Enter stock code",
+            key="candidate_product_search"
         )
 
-    if status_filter == "Selected":
+    if status_filter == SELECTED:
         filtered = selected_data.copy()
-    elif status_filter == "Eligible - Not Selected Within Budget":
+    elif status_filter == NOT_SELECTED:
         filtered = not_selected_data.copy()
     else:
         filtered = data.copy()
@@ -969,7 +1179,15 @@ elif page == "Candidate Analysis":
             )
         ]
 
-    st.write(f"Displaying **{len(filtered):,}** candidate records.")
+    st.write(f"Showing **{len(filtered):,}** of {len(data):,} candidate records.")
+
+    # Put the most useful columns first, keep the rest available.
+    lead_columns = [
+        c for c in ["Customer ID", "StockCode", "Selection Status"]
+        if c in filtered.columns
+    ]
+    other_columns = [c for c in filtered.columns if c not in lead_columns]
+    filtered = filtered[lead_columns + other_columns]
 
     st.dataframe(
         filtered,
@@ -991,28 +1209,24 @@ elif page == "Candidate Analysis":
 
 elif page == "Causal Insights":
 
-    st.header("Causal Impact Analysis")
-    st.markdown(
-        '<p class="section-intro">Explore estimated treatment effects for '
-        'moderate and high discounts, including confidence intervals and '
-        'outlier sensitivity.</p>',
-        unsafe_allow_html=True
+    page_header(
+        "Causal Impact Analysis",
+        "Estimated treatment effects for moderate and high discounts, "
+        "including confidence intervals and outlier sensitivity."
     )
 
-    c1, c2 = st.columns(2)
-    with c1:
-        st.metric("Moderate Discount ATE", f"{MODERATE_ATE:.2f}")
-        st.caption(
-            f"95% confidence interval: "
-            f"[{MODERATE_CI[0]:.2f}, {MODERATE_CI[1]:.2f}]"
-        )
-    with c2:
-        st.metric("High Discount ATE", f"{HIGH_ATE:.2f}")
-        st.caption(
-            f"95% confidence interval: "
-            f"[{HIGH_CI[0]:.2f}, {HIGH_CI[1]:.2f}]"
-        )
+    kpi_row([
+        ("Moderate discount ATE", f"{MODERATE_ATE:.2f}",
+         f"95% CI [{MODERATE_CI[0]:.2f}, {MODERATE_CI[1]:.2f}]", TEAL_DARK),
+        ("High discount ATE", f"{HIGH_ATE:.2f}",
+         f"95% CI [{HIGH_CI[0]:.2f}, {HIGH_CI[1]:.2f}]", CORAL),
+        ("Moderate CI width", f"{moderate_ci_width:.1f}",
+         "Narrower: more precise estimate", PLUM_SOFT),
+        ("High CI width", f"{high_ci_width:.1f}",
+         "Wider: less precise estimate", PLUM_SOFT),
+    ])
 
+    st.write("")
     with st.expander("What do ATE and CATE mean?"):
         st.markdown("""
         - **ATE (Average Treatment Effect):** the estimated average effect
@@ -1023,6 +1237,8 @@ elif page == "Causal Insights":
           conditional on the features used by the model.
         - **95% confidence interval:** a range expressing uncertainty around
           the ATE estimate under the model's estimation assumptions.
+        - **Winsorized ATE:** the ATE recomputed after capping extreme
+          values, used to test how much the result depends on outliers.
         """)
         st.caption(
             "The outcome in this project is quantity change. These values "
@@ -1030,34 +1246,36 @@ elif page == "Causal Insights":
         )
 
     st.divider()
-    st.subheader("ATE with 95% Confidence Intervals")
+    sub_head("ATE with 95% confidence intervals")
 
     ci_data = pd.DataFrame({
-        "Strategy": ["Moderate Discount", "High Discount"],
+        "Strategy": STRATEGY_ORDER,
         "ATE": [MODERATE_ATE, HIGH_ATE],
         "Lower": [MODERATE_CI[0], HIGH_CI[0]],
         "Upper": [MODERATE_CI[1], HIGH_CI[1]]
     })
 
+    colour_scale = alt.Scale(
+        domain=STRATEGY_ORDER,
+        range=[STRATEGY_COLORS[s] for s in STRATEGY_ORDER]
+    )
+
     interval_chart = (
         alt.Chart(ci_data)
-        .mark_rule(strokeWidth=7, strokeCap="round")
+        .mark_rule(strokeWidth=8, strokeCap="round")
         .encode(
             x=alt.X(
                 "Lower:Q",
                 title="Estimated average treatment effect",
-                scale=alt.Scale(zero=False)
+                scale=alt.Scale(domain=[10, 98], nice=False),
+                axis=alt.Axis(tickCount=8)
             ),
             x2="Upper:Q",
-            y=alt.Y("Strategy:N", title=None),
-            color=alt.Color(
-                "Strategy:N",
-                scale=alt.Scale(
-                    domain=["Moderate Discount", "High Discount"],
-                    range=["#087F75", "#D66A50"]
-                ),
-                legend=None
+            y=alt.Y(
+                "Strategy:N", title=None, sort=STRATEGY_ORDER,
+                axis=alt.Axis(labelLimit=300, labelFontSize=15)
             ),
+            color=alt.Color("Strategy:N", scale=colour_scale, legend=None),
             tooltip=[
                 "Strategy",
                 alt.Tooltip("ATE:Q", format=".3f"),
@@ -1068,31 +1286,29 @@ elif page == "Causal Insights":
     )
     point_chart = (
         alt.Chart(ci_data)
-        .mark_point(filled=True, size=180, color="#172B4D")
+        .mark_point(filled=True, size=200, color=PLUM, opacity=1)
         .encode(
             x="ATE:Q",
-            y="Strategy:N",
-            tooltip=["Strategy", "ATE"]
+            y=alt.Y("Strategy:N", sort=STRATEGY_ORDER),
+            tooltip=["Strategy", alt.Tooltip("ATE:Q", format=".3f")]
         )
     )
     st.altair_chart(
-        (interval_chart + point_chart).properties(height=190),
+        (interval_chart + point_chart).properties(height=200),
         use_container_width=True
     )
     st.caption(
-        "The horizontal line represents the 95% confidence interval; "
-        "the point represents the ATE estimate."
+        "The horizontal line is the 95% confidence interval; the dot is the "
+        "ATE estimate. The two intervals overlap."
     )
 
     st.divider()
-    st.subheader("Original vs. Winsorized ATE")
+    sub_head("Original vs. winsorized ATE")
 
     causal_data = pd.DataFrame({
-        "Strategy": ["Moderate Discount", "High Discount"],
+        "Strategy": STRATEGY_ORDER,
         "Original ATE": [MODERATE_ATE, HIGH_ATE],
-        "Winsorized ATE": [
-            MODERATE_WINSORIZED, HIGH_WINSORIZED
-        ]
+        "Winsorized ATE": [MODERATE_WINSORIZED, HIGH_WINSORIZED]
     })
 
     causal_long = causal_data.melt(
@@ -1103,42 +1319,68 @@ elif page == "Causal Insights":
 
     robustness_chart = (
         alt.Chart(causal_long)
-        .mark_line(point=alt.OverlayMarkDef(size=110), strokeWidth=3)
+        .mark_bar(cornerRadiusEnd=5, height=20)
         .encode(
-            x=alt.X("Strategy:N", title="Discount strategy"),
-            y=alt.Y("ATE:Q", title="Estimated treatment effect"),
+            x=alt.X(
+                "ATE:Q",
+                title="Estimated average treatment effect",
+                scale=alt.Scale(domain=[0, 65], nice=False),
+                axis=alt.Axis(tickCount=6)
+            ),
+            y=alt.Y(
+                "Strategy:N",
+                title=None,
+                sort=STRATEGY_ORDER,
+                axis=alt.Axis(
+                    labelFontSize=15, labelLimit=300, labelPadding=12,
+                    ticks=False, domain=False
+                ),
+                scale=alt.Scale(paddingInner=0.35, paddingOuter=0.25)
+            ),
+            yOffset=alt.YOffset(
+                "Estimate Type:N",
+                sort=["Original ATE", "Winsorized ATE"]
+            ),
             color=alt.Color(
                 "Estimate Type:N",
                 scale=alt.Scale(
                     domain=["Original ATE", "Winsorized ATE"],
-                    range=["#49345F", "#D66A50"]
+                    range=[PLUM_SOFT, CORAL]
                 ),
-                legend=alt.Legend(orient="bottom")
+                legend=alt.Legend(
+                    title=None, orient="bottom", direction="horizontal",
+                    symbolSize=140
+                )
             ),
-            tooltip=["Strategy", "Estimate Type", alt.Tooltip("ATE:Q", format=".3f")]
+            tooltip=[
+                alt.Tooltip("Strategy:N", title="Discount strategy"),
+                alt.Tooltip("Estimate Type:N", title="Estimate"),
+                alt.Tooltip("ATE:Q", title="ATE", format=".3f")
+            ]
         )
-        .properties(height=260)
+        .properties(height=280)
     )
     st.altair_chart(robustness_chart, use_container_width=True)
 
-    st.dataframe(
-        causal_data,
-        hide_index=True,
-        use_container_width=True,
-        column_config={
-            "Original ATE": st.column_config.NumberColumn(format="%.3f"),
-            "Winsorized ATE": st.column_config.NumberColumn(format="%.3f")
-        }
+    html_table(
+        ["Strategy", "Original ATE", "Winsorized ATE", "Effect retained"],
+        [
+            ["Moderate Discount", f"{MODERATE_ATE:.3f}",
+             f"{MODERATE_WINSORIZED:.3f}", f"{moderate_retention:.0f}%"],
+            ["High Discount", f"{HIGH_ATE:.3f}",
+             f"{HIGH_WINSORIZED:.3f}", f"{high_retention:.0f}%"],
+        ]
     )
 
-    st.markdown(
-        '<div class="info-panel"><strong>Interpretation:</strong> '
-        'Both strategies have positive estimated quantity effects in the '
-        'reported analysis. The high-discount estimate falls more after '
-        'winsorization, indicating greater sensitivity to extreme observations. '
-        'These are observational, model-based estimates—not guaranteed '
-        'individual outcomes or realized profit.</div>',
-        unsafe_allow_html=True
+    callout(
+        "<strong>Interpretation:</strong> both strategies have positive "
+        "estimated quantity effects. After winsorization the moderate "
+        f"estimate keeps about {moderate_retention:.0f}% of its size, while "
+        f"the high-discount estimate keeps about {high_retention:.0f}%, "
+        "so the high-discount result depends more on extreme observations. "
+        "These are observational, model-based estimates, not guaranteed "
+        "individual outcomes or realized profit.",
+        "info"
     )
 
 # ============================================================
@@ -1147,84 +1389,103 @@ elif page == "Causal Insights":
 
 elif page == "Business Insights":
 
-    st.header("Business Insights & Recommendations")
-    st.markdown(
-        '<p class="section-intro">Business interpretation of the selective '
-        'discount optimization results.</p>',
-        unsafe_allow_html=True
+    page_header(
+        "Business Insights & Recommendations",
+        "Business interpretation of the selective discount optimization results."
     )
 
-    st.subheader("Strategy Findings")
+    sub_head("Strategy findings")
     c1, c2 = st.columns(2)
 
     with c1:
-        st.markdown("### Moderate Discount")
-        st.metric("Selected Pairs", f"{moderate_count:,}")
-        st.metric("Estimated Quantity Response", f"{MODERATE_RESPONSE:,.2f}")
-        st.metric("Winsorized ATE", f"{MODERATE_WINSORIZED:.2f}")
-        st.markdown("""
-        - More customer-product pairs fit within the budget.
-        - The winsorized estimate remains positive.
-        - The estimate is less sensitive to extreme observations
-          than the high-discount estimate.
-        """)
+        st.markdown(
+            strategy_card(
+                "Moderate Discount", TEAL_DARK,
+                [
+                    ("Selected pairs", f"{moderate_count:,}"),
+                    ("Estimated quantity response", f"{MODERATE_RESPONSE:,.2f}"),
+                    ("Winsorized ATE", f"{MODERATE_WINSORIZED:.2f}"),
+                ],
+                [
+                    "More customer-product pairs fit within the budget.",
+                    "The winsorized estimate remains positive.",
+                    "The estimate is less sensitive to extreme observations "
+                    "than the high-discount estimate.",
+                ],
+                badge="Recommended for pilot"
+            ),
+            unsafe_allow_html=True
+        )
 
     with c2:
-        st.markdown("### High Discount")
-        st.metric("Selected Pairs", f"{high_count:,}")
-        st.metric("Estimated Quantity Response", f"{HIGH_RESPONSE:,.2f}")
-        st.metric("Winsorized ATE", f"{HIGH_WINSORIZED:.2f}")
-        st.markdown("""
-        - Fewer customer-product pairs fit within the same budget.
-        - The winsorized estimate remains positive.
-        - The estimate is more sensitive to extreme observations.
-        """)
+        st.markdown(
+            strategy_card(
+                "High Discount", CORAL,
+                [
+                    ("Selected pairs", f"{high_count:,}"),
+                    ("Estimated quantity response", f"{HIGH_RESPONSE:,.2f}"),
+                    ("Winsorized ATE", f"{HIGH_WINSORIZED:.2f}"),
+                ],
+                [
+                    "Fewer customer-product pairs fit within the same budget.",
+                    "The winsorized estimate remains positive.",
+                    "The estimate is more sensitive to extreme observations.",
+                ]
+            ),
+            unsafe_allow_html=True
+        )
 
     st.divider()
-    st.subheader("Business Recommendation")
+    sub_head("Why the moderate strategy leads")
 
-    st.markdown(
-        '<div class="success-panel"><strong>Moderate-discount strategy:</strong> '
-        'a promising option for further testing because it selected more '
-        'customer-product pairs and showed greater stability in the '
-        'winsorized analysis.<br><br>'
-        'A controlled pilot campaign is recommended before full-scale '
-        'implementation.</div>',
-        unsafe_allow_html=True
+    kpi_row([
+        ("Customer reach", f"{reach_ratio:.1f}x",
+         f"{moderate_count:,} vs {high_count:,} pairs", TEAL_DARK),
+        ("Response per £1", f"{efficiency_ratio:.1f}x",
+         f"{moderate_per_gbp:,.0f} vs {high_per_gbp:,.0f}", TEAL_DARK),
+        ("Effect kept after winsorizing",
+         f"{moderate_retention:.0f}% vs {high_retention:.0f}%",
+         "Moderate vs high", TEAL_DARK),
+    ])
+
+    st.write("")
+    callout(
+        "<strong>Moderate-discount strategy:</strong> a promising option "
+        "for further testing because it selected more customer-product pairs "
+        "and showed greater stability in the winsorized analysis.<br><br>"
+        "A controlled pilot campaign is recommended before full-scale "
+        "implementation.",
+        "warm"
     )
 
-    st.subheader("Strategy Comparison")
+    callout(
+        "<strong>Read with care:</strong> the original ATEs are nearly "
+        f"identical ({MODERATE_ATE:.2f} vs {HIGH_ATE:.2f}) and their "
+        "confidence intervals overlap, so the data does not show that one "
+        "discount level raises quantity more on average. The case for the "
+        "moderate strategy rests on reach, efficiency and robustness, which "
+        "is why a pilot comes before a rollout.",
+        "plain"
+    )
 
-    business_comparison = pd.DataFrame({
-        "Business Metric": [
-            "Selected customer-product pairs",
-            "Estimated budget used (£)",
-            "Estimated quantity response",
-            "Original ATE",
-            "Winsorized ATE"
-        ],
-        "Moderate Discount": [
-            moderate_count,
-            round(moderate_spend, 2),
-            MODERATE_RESPONSE,
-            MODERATE_ATE,
-            MODERATE_WINSORIZED
-        ],
-        "High Discount": [
-            high_count,
-            round(high_spend, 2),
-            HIGH_RESPONSE,
-            HIGH_ATE,
-            HIGH_WINSORIZED
+    sub_head("Strategy comparison")
+
+    html_table(
+        ["Business metric", "Moderate Discount", "High Discount"],
+        [
+            ["Selected customer-product pairs",
+             f"{moderate_count:,}", f"{high_count:,}"],
+            ["Estimated budget used (£)",
+             f"{moderate_spend:,.2f}", f"{high_spend:,.2f}"],
+            ["Estimated quantity response",
+             f"{MODERATE_RESPONSE:,.2f}", f"{HIGH_RESPONSE:,.2f}"],
+            ["Original ATE", f"{MODERATE_ATE:.4f}", f"{HIGH_ATE:.4f}"],
+            ["Winsorized ATE",
+             f"{MODERATE_WINSORIZED:.3f}", f"{HIGH_WINSORIZED:.3f}"],
         ]
-    })
-
-    st.dataframe(
-        business_comparison,
-        hide_index=True,
-        use_container_width=True
     )
 
+    st.write("")
     with st.expander("How should the results be used?"):
         st.markdown("""
         1. Treat the recommendations as a shortlist for further testing,
@@ -1240,9 +1501,8 @@ elif page == "Business Insights":
 # ============================================================
 
 st.divider()
-st.caption(
-    "EconoCausal | Dynamic Pricing via Double Machine Learning"
-)
-st.caption(
-    "Selective Discount Optimization | Analytics Dashboard"
+st.markdown(
+    '<div class="page-footer">EconoCausal | Dynamic pricing via Double '
+    'Machine Learning | Selective discount optimization dashboard</div>',
+    unsafe_allow_html=True
 )
